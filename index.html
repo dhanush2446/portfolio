@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhanush Varma | Portfolio</title>
+  <meta name="description" content="Portfolio of Vegesna Dhanush Varma — Full-Stack Developer & AI/ML Engineer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="noise-overlay"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+  <canvas id="trail-canvas"></canvas>
+
+  <!-- HIDDEN TERMINAL -->
+  <div class="terminal-overlay" id="terminalOverlay">
+    <div class="terminal" id="terminal">
+      <div class="terminal-bar">
+        <div class="term-dots"><span></span><span></span><span></span></div>
+        <span class="term-title">dhanush@portfolio ~ </span>
+        <button class="term-close" id="termClose">✕</button>
+      </div>
+      <div class="terminal-body" id="termBody">
+        <div class="term-line"><span class="term-prompt">$</span> Welcome! Type <span class="term-cmd">help</span> for available commands.</div>
+      </div>
+      <div class="terminal-input-row">
+        <span class="term-prompt">$</span>
+        <input type="text" id="termInput" class="term-input" autocomplete="off" spellcheck="false" autofocus placeholder="Type a command...">
+      </div>
+    </div>
+  </div>
+  <div class="terminal-hint" id="termHint">
+    Press <kbd>`</kbd> to open terminal
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" id="navLogo">
+        <svg class="logo-svg" viewBox="0 0 60 30" width="60" height="30">
+          <text x="0" y="24" class="logo-letter" style="animation-delay:0s">D</text>
+          <text x="20" y="24" class="logo-letter" style="animation-delay:0.1s">V</text>
+          <text x="42" y="24" class="logo-dot" style="animation-delay:0.2s">.</text>
+        </svg>
+        <span class="admin-dot" id="adminDot"></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certs</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </nav>
+
+  <!-- SECTION DOTS NAV -->
+  <div class="section-dots" id="sectionDots">
+    <a href="#hero" class="sdot active" data-section="hero" title="Home"></a>
+    <a href="#about" class="sdot" data-section="about" title="About"></a>
+    <a href="#skills" class="sdot" data-section="skills" title="Skills"></a>
+    <a href="#projects" class="sdot" data-section="projects" title="Projects"></a>
+    <a href="#certifications" class="sdot" data-section="certifications" title="Certs"></a>
+    <a href="#contact" class="sdot" data-section="contact" title="Contact"></a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <!-- MORPHING BLOB -->
+    <div class="hero-blob" id="heroBlob">
+      <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="blobGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#7c3aed"/>
+            <stop offset="50%" style="stop-color:#06b6d4"/>
+            <stop offset="100%" style="stop-color:#f59e0b"/>
+          </linearGradient>
+        </defs>
+        <path id="blobPath" d="M250,100 C350,100 450,200 400,300 C350,400 250,450 150,400 C50,350 50,200 150,150 C200,125 200,100 250,100Z"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge reveal editable-wrap" data-editable="hero-badge">
+        <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+        <span class="badge-dot"></span>
+        <span data-edit-target="hero-badge">Open to Opportunities</span>
+      </div>
+      <div class="hero-name-3d reveal" id="hero3d">
+        <h1 class="name-3d">
+          <span class="name-line" data-scramble>Dhanush</span>
+          <span class="name-line accent" data-scramble>Varma</span>
+        </h1>
+      </div>
+      <div class="hero-typed-wrap reveal">
+        <span class="hero-typed-prefix">I craft </span>
+        <span class="hero-typed" id="typedText"></span>
+        <span class="typed-cursor">|</span>
+      </div>
+      <div class="editable-wrap" data-editable="hero-desc">
+        <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+        <p class="hero-desc reveal" data-edit-target="hero-desc">Computer Science undergrad who turns <strong>complex algorithms</strong> into <strong>elegant products</strong> — from ML risk engines to real-time Chrome extensions.</p>
+      </div>
+      <div class="hero-cta reveal">
+        <a href="#projects" class="btn btn-primary magnetic"><span>View My Work</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#contact" class="btn btn-outline magnetic">Get In Touch</a>
+      </div>
+      <div class="hero-metrics reveal">
+        <div class="metric"><span class="metric-num" id="projectsMetric" data-target="4">0</span><span class="metric-bar"></span><span class="metric-label">Projects Built</span></div>
+        <div class="metric"><span class="metric-num" data-target="3">0</span><span class="metric-bar"></span><span class="metric-label">Certifications</span></div>
+        <div class="metric"><span class="metric-num" data-target="12">0</span><span class="metric-bar"></span><span class="metric-label">Technologies</span></div>
+      </div>
+    </div>
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-orb orb-3"></div>
+    <div class="scroll-indicator"><div class="mouse"><div class="wheel"></div></div></div>
+  </section>
+
+  <div class="aurora-divider"></div>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-label reveal"><span>01</span> <span data-scramble class="glitch-text" data-text="About">About</span></div>
+      <div class="about-layout">
+        <div class="about-text reveal editable-wrap" data-editable="about-text">
+          <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+          <h2 data-edit-target="about-heading">Building the <span class="gradient-text">future</span>, one project at a time.</h2>
+          <p data-edit-target="about-p1">I'm a <strong>B.Tech Computer Science</strong> student at Gokaraju Rangaraju Institute of Technology, Hyderabad (2023–2027, CGPA 7.47). I live at the crossroads of <strong>AI/ML</strong> and <strong>full-stack engineering</strong> — obsessed with shipping products that are as intelligent as they are beautiful.</p>
+          <p data-edit-target="about-p2">From training Random Forest models on <strong>5,000+ event records</strong> to building Chrome extensions that ship to real users — I believe the best software is born when <strong>cutting-edge algorithms meet pixel-perfect design</strong>.</p>
+        </div>
+        <div class="about-cards reveal">
+          <div class="acard glass editable-wrap" data-editable="acard-1"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><span class="acard-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg></span><div data-edit-target="acard-1"><strong>B.Tech CSE</strong><span>GRIET • 2023–2027</span></div></div>
+          <div class="acard glass editable-wrap" data-editable="acard-2"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><span class="acard-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><div data-edit-target="acard-2"><strong>Hyderabad</strong><span>India</span></div></div>
+          <div class="acard glass editable-wrap" data-editable="acard-3"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><span class="acard-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"></path><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"></path></svg></span><div data-edit-target="acard-3"><strong>Full-Stack & AI/ML</strong><span>Core Focus</span></div></div>
+          <div class="acard glass editable-wrap" data-editable="acard-4"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><span class="acard-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg></span><div data-edit-target="acard-4"><strong>ServiceNow Intern</strong><span>April 2026</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="aurora-divider"></div>
+
+  <!-- SKILLS -->
+  <section class="section section-dark" id="skills">
+    <div class="container">
+      <div class="section-label reveal"><span>02</span> <span data-scramble class="glitch-text" data-text="Tech Arsenal">Tech Arsenal</span></div>
+      <div class="skills-orbit reveal">
+        <div class="orbit-group editable-wrap" data-editable="skill-lang"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><h3 class="orbit-title">Languages</h3><div class="orbit-chips" data-edit-target="skill-lang"><div class="ochip">Python</div><div class="ochip">Java</div><div class="ochip">C</div><div class="ochip">JavaScript</div><div class="ochip">TypeScript</div><div class="ochip">SQL</div></div></div>
+        <div class="orbit-group editable-wrap" data-editable="skill-front"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><h3 class="orbit-title">Frontend</h3><div class="orbit-chips" data-edit-target="skill-front"><div class="ochip">React.js</div><div class="ochip">HTML5</div><div class="ochip">CSS3</div><div class="ochip">Tailwind</div></div></div>
+        <div class="orbit-group editable-wrap" data-editable="skill-back"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><h3 class="orbit-title">Backend</h3><div class="orbit-chips" data-edit-target="skill-back"><div class="ochip">Node.js</div><div class="ochip">FastAPI</div><div class="ochip">Express.js</div><div class="ochip">JWT</div></div></div>
+        <div class="orbit-group editable-wrap" data-editable="skill-ml"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><h3 class="orbit-title">Data & ML</h3><div class="orbit-chips" data-edit-target="skill-ml"><div class="ochip">Data Science</div><div class="ochip">OpenCV</div><div class="ochip">NLP</div><div class="ochip">Scikit-learn</div></div></div>
+        <div class="orbit-group editable-wrap" data-editable="skill-cloud"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><h3 class="orbit-title">Databases & Cloud</h3><div class="orbit-chips" data-edit-target="skill-cloud"><div class="ochip">Firebase</div><div class="ochip">MongoDB</div><div class="ochip">MySQL</div><div class="ochip">Databricks</div><div class="ochip">Git</div><div class="ochip">Vercel</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="aurora-divider"></div>
+
+  <!-- PROJECTS -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-label reveal"><span>03</span> <span data-scramble class="glitch-text" data-text="Featured Work">Featured Work</span></div>
+
+      <article class="proj tilt-card holo-card reveal editable-wrap" data-editable="proj-1">
+        <div class="holo-border"></div>
+        <div class="proj-spotlight"></div>
+        <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+        <div class="proj-header"><div class="proj-num">01</div><div class="proj-meta"><span class="proj-badge badge-ai">AI / ML</span><span class="proj-badge badge-web">Full-Stack</span></div></div>
+        <h3 class="proj-title" data-scramble data-edit-target="proj-1-title">SafeCrowd AI</h3>
+        <p class="proj-tagline" data-edit-target="proj-1-tagline">AI-Powered Event Safety & Crowd Risk Prediction System</p>
+        <p class="proj-desc" data-edit-target="proj-1-desc">An end-to-end platform that predicts crowd-risk levels for large events and auto-generates <em>hyper-localized</em> safety strategies — complete with <strong>real street names, hospital routes, and checkpoint positions</strong> for any venue on Earth.</p>
+        <div class="proj-highlights">
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-1-stat1-num">5,000+</span><span data-edit-target="proj-1-stat1-desc">Event records trained on</span></div>
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-1-stat2-num">87%</span><span data-edit-target="proj-1-stat2-desc">Prediction accuracy</span></div>
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-1-stat3-num">100+</span><span data-edit-target="proj-1-stat3-desc">Risk factors analyzed</span></div>
+        </div>
+        <ul class="proj-features" data-edit-target="proj-1-features">
+          <li><strong>Random Forest classifier</strong> trained on 5,000+ historical event records with venue capacity, attendance, and incident data</li>
+          <li><strong>Groq-powered LLM (Llama 3.3 70B)</strong> generates real-world traffic plans using actual streets, landmarks & hospitals near the venue</li>
+          <li><strong>Interactive React dashboard</strong> with live risk gauges, event timeline, and one-click PDF safety report generation</li>
+        </ul>
+        <div class="proj-tech"><span>React.js</span><span>FastAPI</span><span>Python</span><span>Scikit-learn</span><span>Groq LLM</span><span>Node.js</span><span>Pandas</span></div>
+        <div class="proj-links">
+          <a href="https://github.com/dhanush2446" target="_blank" class="proj-link proj-link-gh magnetic">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="proj tilt-card holo-card reveal editable-wrap" data-editable="proj-2">
+        <div class="holo-border"></div>
+        <div class="proj-spotlight"></div>
+        <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+        <div class="proj-header"><div class="proj-num">02</div><div class="proj-meta"><span class="proj-badge badge-fin">FinTech</span><span class="proj-badge badge-ai">AI-Powered</span></div></div>
+        <h3 class="proj-title" data-scramble data-edit-target="proj-2-title">Intelli-Credit</h3>
+        <p class="proj-tagline" data-edit-target="proj-2-tagline">AI-Powered Credit Appraisal Management System</p>
+        <p class="proj-desc" data-edit-target="proj-2-desc">A full-stack fintech platform that <strong>automates the entire loan appraisal pipeline</strong> — from financial data extraction to AI-driven risk scoring and regulatory-ready CAM report generation. Designed to replace hours of manual bank officer work with a single click.</p>
+        <div class="proj-highlights">
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-2-stat1-num">80–90%</span><span data-edit-target="proj-2-stat1-desc">Reduction in appraisal time</span></div>
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-2-stat2-num">1-Click</span><span data-edit-target="proj-2-stat2-desc">CAM report PDF generation</span></div>
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-2-stat3-num">Real-time</span><span data-edit-target="proj-2-stat3-desc">Sentiment analysis</span></div>
+        </div>
+        <ul class="proj-features" data-edit-target="proj-2-features">
+          <li><strong>Automated financial data extraction</strong> parses income statements, balance sheets & cash flows into structured credit risk metrics</li>
+          <li><strong>Databricks SQL backend</strong> handles enterprise-scale data with real-time company sentiment scoring and news monitoring</li>
+          <li><strong>CAM Report engine</strong> auto-generates professional PDF appraisal memorandums with risk scores, recommendations & red flags</li>
+        </ul>
+        <div class="proj-tech"><span>TypeScript</span><span>React</span><span>Vite</span><span>Node.js</span><span>Databricks SQL</span><span>Express.js</span></div>
+        <div class="proj-links">
+          <a href="https://github.com/dhanush2446" target="_blank" class="proj-link proj-link-gh magnetic">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="proj tilt-card holo-card reveal editable-wrap" data-editable="proj-3">
+        <div class="holo-border"></div>
+        <div class="proj-spotlight"></div>
+        <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+        <div class="proj-header"><div class="proj-num">03</div><div class="proj-meta"><span class="proj-badge badge-research">Research Paper</span><span class="proj-badge badge-cv">Computer Vision</span></div></div>
+        <h3 class="proj-title" data-scramble data-edit-target="proj-3-title">ChordLoom</h3>
+        <p class="proj-tagline" data-edit-target="proj-3-tagline">Real-Time Gesture Theremin — Sound Synthesis & Computer Vision</p>
+        <p class="proj-desc" data-edit-target="proj-3-desc">A gesture-controlled virtual musical instrument that transforms <strong>hand movements into music in real time</strong>. Move your hand up to raise pitch, spread fingers to increase volume — all processed through a webcam with zero physical contact. Backed by a <strong>published research paper</strong>.</p>
+        <div class="proj-highlights">
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-3-stat1-num">&lt;20ms</span><span data-edit-target="proj-3-stat1-desc">Audio latency</span></div>
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-3-stat2-num">21</span><span data-edit-target="proj-3-stat2-desc">Hand landmarks tracked</span></div>
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-3-stat3-num">4</span><span data-edit-target="proj-3-stat3-desc">Oscillator waveforms</span></div>
+        </div>
+        <ul class="proj-features" data-edit-target="proj-3-features">
+          <li><strong>MediaPipe hand tracking</strong> captures 21 skeletal landmarks at 30+ FPS for precise gesture-to-frequency mapping</li>
+          <li><strong>Shoelace algorithm</strong> for automatic hand-size calibration + <strong>One Euro Filter</strong> for jitter-free sound output</li>
+          <li><strong>Web Audio API</strong> synthesis with sine, square, sawtooth & triangle oscillators, live recording & MIDI export</li>
+        </ul>
+        <div class="proj-tech"><span>MediaPipe</span><span>Web Audio API</span><span>TypeScript</span><span>DSP</span><span>ML</span><span>Canvas API</span></div>
+        <div class="proj-links">
+          <a href="https://github.com/dhanush2446" target="_blank" class="proj-link proj-link-gh magnetic">View on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="proj tilt-card holo-card reveal editable-wrap" data-editable="proj-4">
+        <div class="holo-border"></div>
+        <div class="proj-spotlight"></div>
+        <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+        <div class="proj-header"><div class="proj-num">04</div><div class="proj-meta"><span class="proj-badge badge-ext">Chrome Extension</span><span class="proj-badge badge-social">Social Impact</span></div></div>
+        <h3 class="proj-title" data-scramble data-edit-target="proj-4-title">SurfShield</h3>
+        <p class="proj-tagline" data-edit-target="proj-4-tagline">Mental Wellness Content Filter — Chrome Extension</p>
+        <p class="proj-desc" data-edit-target="proj-4-desc">A Chrome extension that acts as a <strong>digital safety net</strong> while browsing — scanning every page in real time to detect, blur, and replace harmful or triggering content with supportive alternatives. Built to protect vulnerable users and promote healthier online experiences.</p>
+        <div class="proj-highlights">
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-4-stat1-num">200+</span><span data-edit-target="proj-4-stat1-desc">Keywords filtered</span></div>
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-4-stat2-num">Real-time</span><span data-edit-target="proj-4-stat2-desc">DOM scanning</span></div>
+          <div class="proj-stat"><span class="proj-stat-num" data-edit-target="proj-4-stat3-num">Firebase</span><span data-edit-target="proj-4-stat3-desc">Cloud logging</span></div>
+        </div>
+        <ul class="proj-features" data-edit-target="proj-4-features">
+          <li><strong>Content script engine</strong> processes every text node on the page, blurring sensitive content with CSS filters and overlaying gentler alternatives</li>
+          <li><strong>Firebase Realtime Database</strong> integration logs flagged content for awareness tracking and pattern analysis</li>
+          <li><strong>Built-in journaling panel</strong> with persistent notes, mental health resource links, and a collapsible sidebar UX</li>
+        </ul>
+        <div class="proj-tech"><span>Chrome APIs</span><span>JavaScript</span><span>Firebase</span><span>Content Scripts</span><span>Manifest V3</span></div>
+        <div class="proj-links">
+          <a href="https://github.com/dhanush2446" target="_blank" class="proj-link proj-link-gh magnetic">View on GitHub →</a>
+        </div>
+      </article>
+
+      <div class="add-project-wrap" id="addProjectWrap">
+        <button class="add-project-btn" id="addProjectBtn" title="Add New Project">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          <span>Add Project</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="aurora-divider"></div>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section section-dark" id="certifications">
+    <div class="container">
+      <div class="section-label reveal"><span>04</span> <span data-scramble class="glitch-text" data-text="Certifications">Certifications</span></div>
+      <div class="cert-row">
+        <div class="cert glass tilt-card glow-badge reveal editable-wrap" data-editable="cert-1"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><div class="cert-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg></div><h3 data-edit-target="cert-1-title">NLP Using Python</h3><p data-edit-target="cert-1-org">Infosys Certified</p></div>
+        <div class="cert glass tilt-card glow-badge reveal editable-wrap" data-editable="cert-2"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><div class="cert-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19A4.5 4.5 0 0 0 18 10h-1.26A8 8 0 1 0 3 16.3"></path><path d="M3 16a5 5 0 0 0 5 5h9.5"></path></svg></div><h3 data-edit-target="cert-2-title">Data Science Professional</h3><p data-edit-target="cert-2-org">Oracle Cloud Infrastructure</p></div>
+        <div class="cert glass tilt-card glow-badge reveal editable-wrap" data-editable="cert-3"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><div class="cert-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg></div><h3 data-edit-target="cert-3-title">Full Stack Web Dev</h3><p data-edit-target="cert-3-org">IBM Fundamentals</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="aurora-divider"></div>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="container contact-container">
+      <div class="section-label reveal"><span>05</span> <span data-scramble class="glitch-text" data-text="Contact">Contact</span></div>
+      <div class="editable-wrap" data-editable="contact-headline">
+        <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+        <h2 class="contact-headline reveal" data-edit-target="contact-headline">Let's build something <span class="gradient-text">incredible</span> together.</h2>
+      </div>
+      <div class="editable-wrap" data-editable="contact-sub">
+        <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
+        <p class="contact-sub reveal" data-edit-target="contact-sub">Currently seeking internship and full-time opportunities. Always open to interesting collaborations.</p>
+      </div>
+      <div class="contact-grid reveal">
+        <a href="mailto:dhanushvarmavegesna2446@gmail.com" class="clink glass editable-wrap" data-editable="contact-email"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><span class="clink-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span><div data-edit-target="contact-email"><strong>Email</strong><span>dhanushvarmavegesna2446@gmail.com</span></div></a>
+        <a href="tel:+919133932446" class="clink glass editable-wrap" data-editable="contact-phone"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><span class="clink-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></span><div data-edit-target="contact-phone"><strong>Phone</strong><span>+91 9133932446</span></div></a>
+        <a href="https://linkedin.com/in/dhanush-varma-vegesna" target="_blank" class="clink glass editable-wrap" data-editable="contact-linkedin"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><span class="clink-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></span><div data-edit-target="contact-linkedin"><strong>LinkedIn</strong><span>dhanush-varma-vegesna</span></div></a>
+        <a href="https://github.com/dhanush2446" target="_blank" class="clink glass editable-wrap" data-editable="contact-github"><button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button><span class="clink-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg></span><div data-edit-target="contact-github"><strong>GitHub</strong><span>dhanush2446</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Designed & Built by <strong>Dhanush Varma</strong> — 2026</p>
+    <button class="scroll-top" id="scrollTop" aria-label="Top">↑</button>
+  </footer>
+
+  <!-- ADD PROJECT MODAL -->
+  <div class="modal-overlay" id="addProjectModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Add New Project</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="projNameInput">Project Name</label>
+          <input type="text" id="projNameInput" placeholder="e.g. SafeCrowd AI">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="projBadge1Input">Badge 1</label>
+            <input type="text" id="projBadge1Input" placeholder="e.g. AI / ML">
+          </div>
+          <div class="form-group">
+            <label for="projBadge2Input">Badge 2</label>
+            <input type="text" id="projBadge2Input" placeholder="e.g. Full-Stack">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="projTaglineInput">Tagline</label>
+          <input type="text" id="projTaglineInput" placeholder="Short one-line description">
+        </div>
+        <div class="form-group">
+          <label for="projDescInput">Description</label>
+          <textarea id="projDescInput" rows="3" placeholder="Detailed project description..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Highlighted Numbers (3 stats)</label>
+          <div class="stat-inputs">
+            <div class="stat-input-row">
+              <input type="text" id="projStat1Num" placeholder="Number" class="stat-num-input">
+              <input type="text" id="projStat1Desc" placeholder="Description" class="stat-desc-input">
+            </div>
+            <div class="stat-input-row">
+              <input type="text" id="projStat2Num" placeholder="Number" class="stat-num-input">
+              <input type="text" id="projStat2Desc" placeholder="Description" class="stat-desc-input">
+            </div>
+            <div class="stat-input-row">
+              <input type="text" id="projStat3Num" placeholder="Number" class="stat-num-input">
+              <input type="text" id="projStat3Desc" placeholder="Description" class="stat-desc-input">
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="projFeaturesInput">Key Features (one per line)</label>
+          <textarea id="projFeaturesInput" rows="3" placeholder="Feature 1
+Feature 2
+Feature 3"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="projTechInput">Technologies (comma separated)</label>
+          <input type="text" id="projTechInput" placeholder="React.js, Node.js, Python">
+        </div>
+        <div class="form-group">
+          <label for="projGithubInput">GitHub Link</label>
+          <input type="text" id="projGithubInput" placeholder="https://github.com/...">
+        </div>
+        <div class="form-group">
+          <label for="projLiveInput">Live Demo Link <span class="form-optional">(optional)</span></label>
+          <input type="text" id="projLiveInput" placeholder="https://your-project.vercel.app">
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-outline modal-cancel" id="modalCancel">Cancel</button>
+          <button class="btn btn-primary modal-submit" id="modalSubmit"><span>Add Project</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT SAVE TOAST -->
+  <div class="edit-save-toast" id="editToast">✓ Changes saved</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
