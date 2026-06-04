@@ -234,28 +234,51 @@ document.querySelectorAll('.magnetic').forEach(btn => {
 });
 
 /* ═══ 3D TILT ON CARDS + SPOTLIGHT ═══ */
+/* Tilt removed from project cards — kept for cert cards only */
 document.querySelectorAll('.tilt-card').forEach(card => {
   card.addEventListener('mousemove', e => {
     const r = card.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5;
     const y = (e.clientY - r.top) / r.height - 0.5;
     card.style.transform = `perspective(800px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
-    const sl = card.querySelector('.proj-spotlight');
-    if (sl) { sl.style.left = (e.clientX - r.left - 150) + 'px'; sl.style.top = (e.clientY - r.top - 150) + 'px'; }
   });
   card.addEventListener('mouseleave', () => { card.style.transform = ''; });
 });
 
-/* ═══ HOLOGRAPHIC CARD EFFECT ═══ */
-document.querySelectorAll('.holo-card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    const xp = ((e.clientX - r.left) / r.width) * 100;
-    const yp = ((e.clientY - r.top) / r.height) * 100;
-    card.style.setProperty('--holo-x', xp + '%');
-    card.style.setProperty('--holo-y', yp + '%');
+/* ═══ PROJECT LINK CLICK HANDLERS ═══ */
+(function initProjLinks() {
+  // Prevent links from opening in edit mode
+  document.addEventListener('click', e => {
+    if (!document.body.classList.contains('edit-active')) return;
+    const link = e.target.closest('.proj-link');
+    if (link) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  // "Live link not available" toast for empty live demo links (outside edit mode)
+  document.addEventListener('click', e => {
+    if (document.body.classList.contains('edit-active')) return;
+    const link = e.target.closest('.proj-link-live');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (!href || href === '' || href === window.location.href || href === window.location.origin + '/') {
+      e.preventDefault();
+      e.stopPropagation();
+      // Show "not available" toast
+      const toast = document.getElementById('editToast');
+      if (toast) {
+        toast.textContent = 'Live link not available';
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+          toast.textContent = '\u2713 Changes saved';
+        }, 2000);
+      }
+    }
   });
-});
+})();
 
 /* ═══ GLITCH TEXT ON SCROLL ═══ */
 document.querySelectorAll('.glitch-text').forEach(el => {
@@ -436,6 +459,8 @@ const AdminSystem = (function() {
           w.querySelectorAll('[contenteditable]').forEach(el => {
             el.contentEditable = 'false';
           });
+          const editLinksContainer = w.querySelector('.edit-links-container');
+          if (editLinksContainer) editLinksContainer.remove();
         });
 
         if (!isCurrentlyEditing) {
@@ -445,6 +470,60 @@ const AdminSystem = (function() {
             el.contentEditable = 'true';
             el.focus();
           });
+          // Create a grouped container for link edit inputs
+          const projLinksDiv = wrap.querySelector('.proj-links');
+          if (projLinksDiv) {
+            const container = document.createElement('div');
+            container.className = 'edit-links-container';
+            const editLinks = wrap.querySelectorAll('[data-edit-link]');
+            editLinks.forEach(el => {
+              const isLive = el.dataset.editLink.endsWith('-live');
+              const row = document.createElement('div');
+              row.className = 'edit-link-row';
+              const label = document.createElement('label');
+              label.className = 'edit-link-label';
+              label.textContent = isLive ? 'Live Demo URL (optional)' : 'GitHub URL';
+              const input = document.createElement('input');
+              input.type = 'text';
+              input.value = (el.href && el.href !== window.location.href && el.href !== window.location.origin + '/') ? el.href : '';
+              input.className = 'edit-link-input';
+              input.placeholder = isLive ? 'https://your-project.vercel.app' : 'https://github.com/...';
+              input.onclick = (e) => { e.stopPropagation(); e.preventDefault(); };
+              input.oninput = (e) => {
+                const val = e.target.value.trim();
+                el.href = val;
+              };
+              row.appendChild(label);
+              row.appendChild(input);
+              container.appendChild(row);
+            });
+            projLinksDiv.appendChild(container);
+          } else {
+            // Fallback for non-project editable wraps (like contact github)
+            const editLinks = wrap.matches('[data-edit-link]') ? [wrap, ...wrap.querySelectorAll('[data-edit-link]')] : wrap.querySelectorAll('[data-edit-link]');
+            if (editLinks.length > 0) {
+              const container = document.createElement('div');
+              container.className = 'edit-links-container';
+              editLinks.forEach(linkEl => {
+                const row = document.createElement('div');
+                row.className = 'edit-link-row';
+                const label = document.createElement('label');
+                label.className = 'edit-link-label';
+                label.textContent = 'Link URL';
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = linkEl.href || '';
+                input.className = 'edit-link-input';
+                input.placeholder = 'https://...';
+                input.onclick = (e) => { e.stopPropagation(); e.preventDefault(); };
+                input.oninput = (e) => { linkEl.href = e.target.value.trim(); };
+                row.appendChild(label);
+                row.appendChild(input);
+                container.appendChild(row);
+              });
+              wrap.appendChild(container);
+            }
+          }
         }
       };
       btn.addEventListener('click', btn._editHandler);
@@ -462,6 +541,8 @@ const AdminSystem = (function() {
       w.querySelectorAll('[contenteditable]').forEach(el => {
         el.contentEditable = 'false';
       });
+      const editLinksContainer = w.querySelector('.edit-links-container');
+      if (editLinksContainer) editLinksContainer.remove();
     });
 
     // Remove click handlers
@@ -481,6 +562,11 @@ const AdminSystem = (function() {
       const key = '_dv_edit_' + el.dataset.editTarget;
       localStorage.setItem(key, el.innerHTML);
     });
+    const editLinks = wrap.matches('[data-edit-link]') ? [wrap, ...wrap.querySelectorAll('[data-edit-link]')] : wrap.querySelectorAll('[data-edit-link]');
+    editLinks.forEach(el => {
+      const key = '_dv_edit_' + el.dataset.editLink;
+      localStorage.setItem(key, el.href);
+    });
     showToast();
   }
 
@@ -490,6 +576,13 @@ const AdminSystem = (function() {
       const saved = localStorage.getItem(key);
       if (saved !== null) {
         el.innerHTML = saved;
+      }
+    });
+    document.querySelectorAll('[data-edit-link]').forEach(el => {
+      const key = '_dv_edit_' + el.dataset.editLink;
+      const saved = localStorage.getItem(key);
+      if (saved !== null) {
+        el.href = saved;
       }
     });
   }
@@ -516,6 +609,21 @@ const AdminSystem = (function() {
     const saved = localStorage.getItem(key);
     if (saved !== null) {
       el.innerHTML = saved;
+    }
+  });
+  document.querySelectorAll('[data-edit-link]').forEach(el => {
+    const key = '_dv_edit_' + el.dataset.editLink;
+    const saved = localStorage.getItem(key);
+    if (saved !== null) {
+      el.href = saved;
+    }
+  });
+
+  // Hide static projects that were deleted
+  document.querySelectorAll('article.proj:not([data-dynamic])').forEach(card => {
+    const projId = card.dataset.editable;
+    if (localStorage.getItem('_dv_deleted_' + projId) === 'true') {
+      card.remove();
     }
   });
 
@@ -810,12 +918,10 @@ const ProjectManager = (function() {
     const featuresHTML = data.features.map(f => `<li>${f}</li>`).join('');
     const techHTML = data.tech.map(t => `<span>${t}</span>`).join('');
 
-    return `<article class="proj tilt-card holo-card reveal visible editable-wrap" data-editable="${id}" data-dynamic="true">
-        <div class="holo-border"></div>
-        <div class="proj-spotlight"></div>
+    return `<article class="proj reveal visible editable-wrap" data-editable="${id}" data-dynamic="true">
         <button class="edit-btn" title="Edit"><svg class="edit-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg></button>
         <button class="delete-proj-btn" title="Delete Project"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
-        <div class="proj-header"><div class="proj-num">${numStr}</div><div class="proj-meta">${data.badge1 ? `<span class="proj-badge ${getBadgeClass(data.badge1)}">${data.badge1}</span>` : ''}${data.badge2 ? `<span class="proj-badge ${getBadgeClass(data.badge2)}">${data.badge2}</span>` : ''}</div></div>
+        <div class="proj-header"><div class="proj-num" data-edit-target="${id}-num">${numStr}</div><div class="proj-meta">${data.badge1 ? `<span class="proj-badge ${getBadgeClass(data.badge1)}" data-edit-target="${id}-badge1">${data.badge1}</span>` : ''}${data.badge2 ? `<span class="proj-badge ${getBadgeClass(data.badge2)}" data-edit-target="${id}-badge2">${data.badge2}</span>` : ''}</div></div>
         <h3 class="proj-title" data-edit-target="${id}-title">${data.name}</h3>
         <p class="proj-tagline" data-edit-target="${id}-tagline">${data.tagline}</p>
         <p class="proj-desc" data-edit-target="${id}-desc">${data.description}</p>
@@ -825,31 +931,15 @@ const ProjectManager = (function() {
           <div class="proj-stat"><span class="proj-stat-num" data-edit-target="${id}-stat3-num">${data.stats[2].num}</span><span data-edit-target="${id}-stat3-desc">${data.stats[2].desc}</span></div>
         </div>
         <ul class="proj-features" data-edit-target="${id}-features">${featuresHTML}</ul>
-        <div class="proj-tech">${techHTML}</div>
+        <div class="proj-tech" data-edit-target="${id}-tech">${techHTML}</div>
         <div class="proj-links">
-          <a href="${data.github}" target="_blank" class="proj-link proj-link-gh magnetic">View on GitHub →</a>
-          ${data.liveLink ? `<a href="${data.liveLink}" target="_blank" class="proj-link proj-link-live magnetic">Live Demo ↗</a>` : ''}
+          <a href="${data.github}" target="_blank" class="proj-link proj-link-gh magnetic" data-edit-link="${id}-gh">View on GitHub →</a>
+          <a href="${data.liveLink || ''}" target="_blank" class="proj-link proj-link-live magnetic" data-edit-link="${id}-live">Live Demo ↗</a>
         </div>
       </article>`;
   }
 
   function initCardEffects(card) {
-    // Tilt effect
-    card.addEventListener('mousemove', e => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      card.style.transform = `perspective(800px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
-      const sl = card.querySelector('.proj-spotlight');
-      if (sl) { sl.style.left = (e.clientX - r.left - 150) + 'px'; sl.style.top = (e.clientY - r.top - 150) + 'px'; }
-      // Holo
-      const xp = ((e.clientX - r.left) / r.width) * 100;
-      const yp = ((e.clientY - r.top) / r.height) * 100;
-      card.style.setProperty('--holo-x', xp + '%');
-      card.style.setProperty('--holo-y', yp + '%');
-    });
-    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
-
     // Cursor ring hover
     const ring = document.getElementById('cursorRing');
     if (ring) {
@@ -869,30 +959,7 @@ const ProjectManager = (function() {
 
     initCardEffects(newCard);
 
-    // Delete button
-    const deleteBtn = newCard.querySelector('.delete-proj-btn');
-    if (deleteBtn) {
-      deleteBtn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        if (confirm('Delete this project?')) {
-          newCard.style.transition = 'opacity .3s, transform .3s';
-          newCard.style.opacity = '0';
-          newCard.style.transform = 'scale(0.95)';
-          setTimeout(() => { newCard.remove(); updateProjectCount(); }, 300);
-
-          let projects = getStoredProjects();
-          projects = projects.filter(p => p.id !== projNum);
-          saveProjects(projects);
-
-          // Clean up localStorage edit data
-          const prefix = `_dv_edit_proj-${projNum}`;
-          Object.keys(localStorage).forEach(key => {
-            if (key.startsWith(prefix)) localStorage.removeItem(key);
-          });
-        }
-      });
-    }
+    // Delete button logic is now handled globally via event delegation
 
     // Wire up edit button if currently in edit mode
     if (AdminSystem.isEditing) {
@@ -955,6 +1022,41 @@ const ProjectManager = (function() {
   }
 
   // Event listeners
+  document.addEventListener('click', e => {
+    const deleteBtn = e.target.closest('.delete-proj-btn');
+    if (!deleteBtn || !document.body.classList.contains('edit-active')) return;
+    
+    e.preventDefault();
+    e.stopPropagation();
+    if (confirm('Delete this project?')) {
+      const card = deleteBtn.closest('.proj');
+      if (!card) return;
+      const projId = card.dataset.editable; // e.g., 'proj-1'
+      
+      card.style.transition = 'opacity .3s, transform .3s';
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.95)';
+      setTimeout(() => { card.remove(); updateProjectCount(); }, 300);
+
+      // If it's a dynamic project, remove from saved projects
+      if (card.hasAttribute('data-dynamic')) {
+        const idNum = parseInt(projId.split('-')[1]);
+        let projects = getStoredProjects();
+        projects = projects.filter(p => p.id !== idNum);
+        saveProjects(projects);
+      } else {
+        // It's a static project. Save a flag so we hide it on next load
+        localStorage.setItem('_dv_deleted_' + projId, 'true');
+      }
+
+      // Clean up localStorage edit data
+      const prefix = `_dv_edit_${projId}`;
+      Object.keys(localStorage).forEach(key => {
+        if (key.startsWith(prefix)) localStorage.removeItem(key);
+      });
+    }
+  });
+
   if (addBtn) addBtn.addEventListener('click', openModal);
   if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
   if (modalCancelBtn) modalCancelBtn.addEventListener('click', closeModal);

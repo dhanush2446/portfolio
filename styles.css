@@ -245,6 +245,7 @@ input{cursor:none}
 }
 .editable-wrap.editing-now{
   outline:2px solid rgba(124,58,237,0.4);outline-offset:4px;border-radius:8px;
+  overflow:visible !important;
 }
 .editable-wrap.editing-now .edit-btn{
   opacity:1!important;pointer-events:all!important;
@@ -259,6 +260,28 @@ input{cursor:none}
   opacity:0;pointer-events:none;
 }
 .edit-save-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ═══ EDIT LINK INPUTS ═══ */
+.edit-links-container{
+  margin-top:12px;padding:12px;
+  background:rgba(124,58,237,0.04);border:1px solid rgba(124,58,237,0.15);
+  border-radius:10px;display:flex;flex-direction:column;gap:10px;
+}
+.edit-link-row{display:flex;flex-direction:column;gap:4px}
+.edit-link-label{
+  font-size:.7rem;font-weight:600;color:var(--text2);
+  text-transform:uppercase;letter-spacing:1px;font-family:var(--font-m);
+}
+.edit-link-input{
+  width:100%;padding:8px 12px;
+  background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.15);
+  border-radius:8px;color:#fff;font-family:var(--font-m);font-size:.8rem;
+  outline:none;transition:border-color .3s,box-shadow .3s;
+}
+.edit-link-input:focus{
+  border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,0.1);
+}
+.edit-link-input::placeholder{color:var(--muted)}
 
 /* ═══ HOLOGRAPHIC CARD EFFECT ═══ */
 .proj.holo-card{--holo-x:50%;--holo-y:50%;overflow:hidden}
@@ -450,11 +473,11 @@ input{cursor:none}
   color:var(--rose);opacity:0;pointer-events:none;
   transition:all .3s;z-index:50;cursor:pointer!important;
 }
-.edit-active [data-dynamic] .delete-proj-btn{opacity:1;pointer-events:all}
 .delete-proj-btn:hover{
   background:rgba(244,63,94,0.35);transform:scale(1.15);
   box-shadow:0 4px 15px rgba(244,63,94,0.4);
 }
+.edit-active .delete-proj-btn{opacity:1;pointer-events:all}
 
 /* ═══ ADD PROJECT MODAL ═══ */
 .modal-overlay{
